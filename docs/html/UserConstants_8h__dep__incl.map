@@ -1,10 +1,10 @@
 <map id="include/UserConstants.h" name="include/UserConstants.h">
 <area shape="rect" id="Node000001" title="Defines game&#45;specific constants, separate from the core engine constants." alt="" coords="22,5,202,33"/>
 <area shape="rect" id="Node000002" href="$Build_8h.html" title="Defines structures for procedurally generating the game map layout." alt="" coords="5,81,123,109"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="97,48,75,82,70,79,93,45"/>
-<area shape="rect" id="Node000003" href="$Map_8h_source.html" title=" " alt="" coords="56,157,168,184"/>
-<area shape="poly" id="edge4_Node000001_Node000003" title=" " alt="" coords="127,47,137,81,137,109,121,157,116,155,132,108,132,81,122,48"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="83,120,106,155,101,158,79,123"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="94,49,75,82,70,79,96,44"/>
+<area shape="rect" id="Node000003" href="$Map_8h.html" title="Defines the procedural map generator, tile loader, and collider optimizer." alt="" coords="56,157,168,184"/>
+<area shape="poly" id="edge4_Node000001_Node000003" title=" " alt="" coords="125,45,137,81,137,109,121,157,116,155,132,108,132,81,124,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="81,119,106,156,101,157,80,124"/>
 <area shape="rect" id="Node000004" href="$GameplayScene_8h.html" title="Defines the main scene for the Pac&#45;Man game." alt="" coords="17,232,207,260"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="115,200,115,232,109,232,109,200"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="114,198,114,233,110,231,110,202"/>
 </map>

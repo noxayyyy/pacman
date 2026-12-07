@@ -11,6 +11,8 @@ var structMap =
     [ "getPelletCount", "structMap.html#a0c6bb8230dde066248ebb23a67c63596", null ],
     [ "init", "structMap.html#ae3a387c6842c05596b004e2735b8cbf5", null ],
     [ "loadMap", "structMap.html#a365d25a9d88fa04491fccc1210c41bf9", null ],
+    [ "optimiseDeleter", "structMap.html#aa20b3f427f84ba953750dad66686c7c5", null ],
+    [ "optimiseHelper", "structMap.html#a47a441ca004b287bcbad0c353e7c7035", null ],
     [ "optimiseMap", "structMap.html#a71b8962d821916cc00b2b495db79f786", null ],
     [ "reloadMap", "structMap.html#a47baf1af3323f35cbbe6e824f7e9237a", null ],
     [ "updateImg", "structMap.html#a4cea1b725517357d3ae84033bc9b29c1", null ]

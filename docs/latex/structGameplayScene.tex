@@ -7,12 +7,11 @@ The main scene that orchestrates the core gameplay loop.
 
 
 
-{\ttfamily \#include $<$Gameplay\+Scene.\+h$>$}
+{\ttfamily \+\#include $<$Gameplay\+Scene.\+h$>$}
 
 
 
-Inheritance diagram for Gameplay\+Scene\+:
-\nopagebreak
+Inheritance diagram for Gameplay\+Scene:\+\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
@@ -21,8 +20,7 @@ Inheritance diagram for Gameplay\+Scene\+:
 \end{figure}
 
 
-Collaboration diagram for Gameplay\+Scene\+:
-\nopagebreak
+Collaboration diagram for Gameplay\+Scene:\+\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
@@ -32,22 +30,22 @@ Collaboration diagram for Gameplay\+Scene\+:
 \doxysubsubsection*{Public Member Functions}
 \begin{DoxyCompactItemize}
 \item 
-void \mbox{\hyperlink{structGameplayScene_a8e6f07b6373b320c9ec6cd3643679e94}{init}} () override
-\begin{DoxyCompactList}\small\item\em Initializes all game elements\+: Pac-\/\+Man, the map, and UI components. \end{DoxyCompactList}\item 
-void \mbox{\hyperlink{structGameplayScene_a8196705b494cceb00a711c0e79ee3a66}{update}} () override
-\begin{DoxyCompactList}\small\item\em Contains the main game logic that runs each frame, such as checking win conditions. \end{DoxyCompactList}\item 
-void \mbox{\hyperlink{structGameplayScene_a0c3e0a7ec463369e22944abf7c483fca}{reload}} () override
-\begin{DoxyCompactList}\small\item\em Resets the level by reloading the map and resetting the player\textquotesingle{}s position. \end{DoxyCompactList}\item 
-void \mbox{\hyperlink{structGameplayScene_a927ef0c0f1fe84952c2a589dd697fdab}{reload\+With\+State}} () override
-\begin{DoxyCompactList}\small\item\em Reloads only the UI state, for use when unpausing. \end{DoxyCompactList}\item 
-void \mbox{\hyperlink{structGameplayScene_a54618c6e397821a91a16e37d400a494d}{handle\+Events}} (SDL\+\_\+\+Event \&event) override
-\begin{DoxyCompactList}\small\item\em Handles player input events for controlling Pac-\/\+Man. \end{DoxyCompactList}\item 
-void \mbox{\hyperlink{structGameplayScene_ab39a3f23e2c0f7b41a4223c6b335f3aa}{draw}} () override
-\begin{DoxyCompactList}\small\item\em Draws all visible game elements in the correct order. \end{DoxyCompactList}\end{DoxyCompactItemize}
+void \doxymbox{\hyperlink{structGameplayScene_a8e6f07b6373b320c9ec6cd3643679e94}{init}} () override
+\begin{DoxyCompactList}\small\item\em Initializes all game elements:\+ Pac-\/\+Man, the map, and UI components. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{structGameplayScene_a8196705b494cceb00a711c0e79ee3a66}{update}} () override
+\begin{DoxyCompactList}\small\item\em Contains the main game logic that runs each frame, checking if all pellets are collected and reloading into a newly generated map. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{structGameplayScene_a0c3e0a7ec463369e22944abf7c483fca}{reload}} () override
+\begin{DoxyCompactList}\small\item\em Resets the level by reloading Pac-\/\+Man, removing existing map/\+pellet entities, and regenerating the map. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{structGameplayScene_a927ef0c0f1fe84952c2a589dd697fdab}{reload\+With\+State}} () override
+\begin{DoxyCompactList}\small\item\em Reloads only the UI state, for use when unpausing (unused no-\/op on this branch). \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{structGameplayScene_a54618c6e397821a91a16e37d400a494d}{handle\+Events}} (SDL\+\_\+\+Event \&event) override
+\begin{DoxyCompactList}\small\item\em Handles input for pausing (button 0) and reloading the scene (button 1) via Game::\+get\+Btn\+State(). \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{structGameplayScene_ab39a3f23e2c0f7b41a4223c6b335f3aa}{draw}} () override
+\begin{DoxyCompactList}\small\item\em Refreshes entity group vectors and draws tiles, pellets, ghosts, and players in order. \end{DoxyCompactList}\end{DoxyCompactItemize}
 \doxysubsection*{Public Member Functions inherited from \textbf{ Scene}}
 \begin{DoxyCompactItemize}
 \item 
-\textbf{ Scene} (std\+::string \textbf{ name}, int \textbf{ build\+Index}, bool is\+Panel, bool is\+Locking, int \textbf{ layer})
+\textbf{ Scene} (std::\+string \textbf{ name}, int \textbf{ build\+Index}, bool is\+Panel, bool is\+Locking, int \textbf{ layer})
 \item 
 void \textbf{ add\+Entity\+To\+Scene} (\textbf{ Entity} \&entity)
 \item 
@@ -69,7 +67,7 @@ const bool \& \textbf{ get\+Is\+Locking} () const
 \doxysubsection*{Public Attributes inherited from \textbf{ Scene}}
 \begin{DoxyCompactItemize}
 \item 
-std\+::string \textbf{ name}
+std::\+string \textbf{ name}
 \item 
 int \textbf{ build\+Index}
 \item 
@@ -82,16 +80,18 @@ The main scene that orchestrates the core gameplay loop.
 
 This class is responsible for initializing the player, map, UI, and handling game logic. 
 
+\label{doc-func-members}
+\Hypertarget{structGameplayScene_doc-func-members}
 \doxysubsection{Member Function Documentation}
 \Hypertarget{structGameplayScene_ab39a3f23e2c0f7b41a4223c6b335f3aa}\index{GameplayScene@{GameplayScene}!draw@{draw}}
 \index{draw@{draw}!GameplayScene@{GameplayScene}}
 \doxysubsubsection{\texorpdfstring{draw()}{draw()}}
 {\footnotesize\ttfamily \label{structGameplayScene_ab39a3f23e2c0f7b41a4223c6b335f3aa} 
-void Gameplay\+Scene\+::draw (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+void Gameplay\+Scene::\+draw (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
 
 
 
-Draws all visible game elements in the correct order. 
+Refreshes entity group vectors and draws tiles, pellets, ghosts, and players in order. 
 
 
 
@@ -101,58 +101,65 @@ Implements \textbf{ Scene}.
 \index{handleEvents@{handleEvents}!GameplayScene@{GameplayScene}}
 \doxysubsubsection{\texorpdfstring{handleEvents()}{handleEvents()}}
 {\footnotesize\ttfamily \label{structGameplayScene_a54618c6e397821a91a16e37d400a494d} 
-void Gameplay\+Scene\+::handle\+Events (\begin{DoxyParamCaption}\item[{SDL\+\_\+\+Event \&}]{event}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+void Gameplay\+Scene::\+handle\+Events (\begin{DoxyParamCaption}\item[{SDL\+\_\+\+Event \&}]{event}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
 
 
 
-Handles player input events for controlling Pac-\/\+Man. 
+Handles input for pausing (button 0) and reloading the scene (button 1) via Game::\+get\+Btn\+State(). 
 
 
 \begin{DoxyParams}{Parameters}
-{\em event} & The SDL\+\_\+\+Event to process. \\
+{\em event} & The SDL\+\_\+\+Event passed by the scene manager (unused on this branch). \\
 \hline
 \end{DoxyParams}
 
 
 Implements \textbf{ Scene}.
 
+Here is the call graph for this function:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{structGameplayScene_a54618c6e397821a91a16e37d400a494d_cgraph}
+\end{center}
+\end{figure}
 \Hypertarget{structGameplayScene_a8e6f07b6373b320c9ec6cd3643679e94}\index{GameplayScene@{GameplayScene}!init@{init}}
 \index{init@{init}!GameplayScene@{GameplayScene}}
 \doxysubsubsection{\texorpdfstring{init()}{init()}}
 {\footnotesize\ttfamily \label{structGameplayScene_a8e6f07b6373b320c9ec6cd3643679e94} 
-void Gameplay\+Scene\+::init (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+void Gameplay\+Scene::\+init (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
 
 
 
-Initializes all game elements\+: Pac-\/\+Man, the map, and UI components. 
+Initializes all game elements:\+ Pac-\/\+Man, the map, and UI components. 
 
 
 
 Implements \textbf{ Scene}.
 
-Here is the call graph for this function\+:
-\nopagebreak
+Here is the call graph for this function:\+\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
-\includegraphics[width=350pt]{structGameplayScene_a8e6f07b6373b320c9ec6cd3643679e94_cgraph}
+\includegraphics[width=347pt]{structGameplayScene_a8e6f07b6373b320c9ec6cd3643679e94_cgraph}
 \end{center}
 \end{figure}
 \Hypertarget{structGameplayScene_a0c3e0a7ec463369e22944abf7c483fca}\index{GameplayScene@{GameplayScene}!reload@{reload}}
 \index{reload@{reload}!GameplayScene@{GameplayScene}}
 \doxysubsubsection{\texorpdfstring{reload()}{reload()}}
 {\footnotesize\ttfamily \label{structGameplayScene_a0c3e0a7ec463369e22944abf7c483fca} 
-void Gameplay\+Scene\+::reload (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+void Gameplay\+Scene::\+reload (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
 
 
 
-Resets the level by reloading the map and resetting the player\textquotesingle{}s position. 
+Resets the level by reloading Pac-\/\+Man, removing existing map/\+pellet entities, and regenerating the map. 
 
 
 
 Implements \textbf{ Scene}.
 
-Here is the call graph for this function\+:
+Here is the call graph for this function:\+
 \nopagebreak
 \begin{figure}[H]
 \begin{center}
@@ -160,7 +167,7 @@ Here is the call graph for this function\+:
 \includegraphics[width=350pt]{structGameplayScene_a0c3e0a7ec463369e22944abf7c483fca_cgraph}
 \end{center}
 \end{figure}
-Here is the caller graph for this function\+:
+Here is the caller graph for this function:\+
 \nopagebreak
 \begin{figure}[H]
 \begin{center}
@@ -172,11 +179,11 @@ Here is the caller graph for this function\+:
 \index{reloadWithState@{reloadWithState}!GameplayScene@{GameplayScene}}
 \doxysubsubsection{\texorpdfstring{reloadWithState()}{reloadWithState()}}
 {\footnotesize\ttfamily \label{structGameplayScene_a927ef0c0f1fe84952c2a589dd697fdab} 
-void Gameplay\+Scene\+::reload\+With\+State (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+void Gameplay\+Scene::\+reload\+With\+State (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
 
 
 
-Reloads only the UI state, for use when unpausing. 
+Reloads only the UI state, for use when unpausing (unused no-\/op on this branch). 
 
 
 
@@ -186,17 +193,17 @@ Implements \textbf{ Scene}.
 \index{update@{update}!GameplayScene@{GameplayScene}}
 \doxysubsubsection{\texorpdfstring{update()}{update()}}
 {\footnotesize\ttfamily \label{structGameplayScene_a8196705b494cceb00a711c0e79ee3a66} 
-void Gameplay\+Scene\+::update (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+void Gameplay\+Scene::\+update (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
 
 
 
-Contains the main game logic that runs each frame, such as checking win conditions. 
+Contains the main game logic that runs each frame, checking if all pellets are collected and reloading into a newly generated map. 
 
 
 
 Implements \textbf{ Scene}.
 
-Here is the call graph for this function\+:
+Here is the call graph for this function:\+
 \nopagebreak
 \begin{figure}[H]
 \begin{center}
@@ -206,7 +213,7 @@ Here is the call graph for this function\+:
 \end{figure}
 
 
-The documentation for this struct was generated from the following files\+:\begin{DoxyCompactItemize}
+The documentation for this struct was generated from the following files:\+\begin{DoxyCompactItemize}
 \item 
-include/\mbox{\hyperlink{GameplayScene_8h}{Gameplay\+Scene.\+h}}\item 
-src/Gameplay\+Scene.\+cpp\end{DoxyCompactItemize}
+include/\+\doxymbox{\hyperlink{GameplayScene_8h}{Gameplay\+Scene.\+h}}\item 
+src/\+Gameplay\+Scene.\+cpp\end{DoxyCompactItemize}

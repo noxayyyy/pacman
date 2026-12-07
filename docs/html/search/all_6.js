@@ -15,9 +15,7 @@ var searchData=
   ['getpaused_12',['getPaused',['https://noxayyyy.github.io/nox-engine/classGame.html#aa153f0da6707884d25383acc9fd711f1',1,'Game']]],
   ['getpelletcount_13',['getPelletCount',['../structMap.html#a0c6bb8230dde066248ebb23a67c63596',1,'Map']]],
   ['getsizeofsurface_14',['GetSizeOfSurface',['https://noxayyyy.github.io/nox-engine/structTextureManager.html#affabc7a219da0e5c10988c64f9a97466',1,'TextureManager']]],
-  ['ghost_15',['Ghost',['../structGhost.html',1,'']]],
-  ['ghost_2eh_16',['Ghost.h',['../Ghost_8h.html',1,'']]],
-  ['ghost_5fbar_5fchar_17',['GHOST_BAR_CHAR',['../UserConstants_8h.html#ae1747dfe8a33ab0368bf16826f895281',1,'UserConstants.h']]],
-  ['ghost_5fspawn_18',['GHOST_SPAWN',['../UserConstants_8h.html#ad26adc5f61a2aad5152d3ca2e7df1e4d',1,'UserConstants.h']]],
-  ['ghostspawn_19',['ghostSpawn',['https://noxayyyy.github.io/nox-engine/classGame.html#adbbce2f78e1de148e187a4bc70b493d7',1,'Game']]]
+  ['ghost_5fbar_5fchar_15',['GHOST_BAR_CHAR',['../UserConstants_8h.html#ae1747dfe8a33ab0368bf16826f895281',1,'UserConstants.h']]],
+  ['ghost_5fspawn_16',['GHOST_SPAWN',['../UserConstants_8h.html#ad26adc5f61a2aad5152d3ca2e7df1e4d',1,'UserConstants.h']]],
+  ['ghostspawn_17',['ghostSpawn',['https://noxayyyy.github.io/nox-engine/classGame.html#adbbce2f78e1de148e187a4bc70b493d7',1,'Game']]]
 ];

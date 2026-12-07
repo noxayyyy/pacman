@@ -1,62 +1,62 @@
 \doxysection{Build.\+h}
 \hypertarget{Build_8h_source}{}\label{Build_8h_source}\index{include/Build.h@{include/Build.h}}
-\mbox{\hyperlink{Build_8h}{Go to the documentation of this file.}}
+\doxymbox{\hyperlink{Build_8h}{Go to the documentation of this file.}}
 \begin{DoxyCode}{0}
 \DoxyCodeLine{00001\ }
 \DoxyCodeLine{00005\ }
 \DoxyCodeLine{00006\ \textcolor{preprocessor}{\#pragma\ once}}
 \DoxyCodeLine{00007\ }
-\DoxyCodeLine{00008\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{UserConstants_8h}{UserConstants.h}}"{}}}
+\DoxyCodeLine{00008\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{UserConstants_8h}{UserConstants.h}}"{}}}
 \DoxyCodeLine{00009\ \textcolor{preprocessor}{\#include\ <algorithm>}}
 \DoxyCodeLine{00010\ \textcolor{preprocessor}{\#include\ <vector>}}
 \DoxyCodeLine{00011\ }
 \DoxyCodeLine{00016\ \textcolor{keyword}{struct\ }Builder\ \{}
 \DoxyCodeLine{00017\ \textcolor{keyword}{public}:}
-\DoxyCodeLine{00021\ \ \ \ \ \textcolor{keyword}{enum}\ \mbox{\hyperlink{structBuilder_a3a8f33c440a85fc0511fb524834022a4}{Direction}}\ \{\ UP,\ DOWN,\ LEFT,\ RIGHT,\ NONE\ \};}
+\DoxyCodeLine{00021\ \ \ \ \ \textcolor{keyword}{enum}\ \doxymbox{\hyperlink{structBuilder_a3a8f33c440a85fc0511fb524834022a4}{Direction}}\ \{\ UP,\ DOWN,\ LEFT,\ RIGHT,\ NONE\ \};}
 \DoxyCodeLine{00022\ }
-\DoxyCodeLine{00023\ \ \ \ \ \mbox{\hyperlink{structBuilder}{Builder}}();}
-\DoxyCodeLine{00024\ \ \ \ \ \mbox{\hyperlink{structBuilder}{\string~Builder}}();}
+\DoxyCodeLine{00023\ \ \ \ \ \doxymbox{\hyperlink{structBuilder}{Builder}}();}
+\DoxyCodeLine{00024\ \ \ \ \ \doxymbox{\hyperlink{structBuilder}{\string~Builder}}();}
 \DoxyCodeLine{00025\ }
-\DoxyCodeLine{00029\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{structBuilder_ab765778eda85a0235d2823bce5b6079f}{updateChance}}();}
+\DoxyCodeLine{00029\ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{structBuilder_ab765778eda85a0235d2823bce5b6079f}{updateChance}}();}
 \DoxyCodeLine{00030\ }
-\DoxyCodeLine{00035\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{structBuilder_a5a9111341791ef48b9faa786584b120c}{updateForceChange}}();}
+\DoxyCodeLine{00035\ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{structBuilder_a5a9111341791ef48b9faa786584b120c}{updateForceChange}}();}
 \DoxyCodeLine{00036\ }
-\DoxyCodeLine{00040\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{structBuilder_a118255e92337b64c87c5a68d9b8fb3cf}{assignDirection}}();}
-\DoxyCodeLine{00041\ }
-\DoxyCodeLine{00048\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{structBuilder_a1120fedf8f2dde051d66e93201297bf1}{updateActivity}}(\textcolor{keywordtype}{char}\ \mbox{\hyperlink{structBuilder_a6dea396d4b5398a554130b6f59da40dc}{currBlock}},\ \textcolor{keywordtype}{char}\ \mbox{\hyperlink{structBuilder_a18c574396b54999ea12fe697ec1e1be6}{prevBlock}});}
-\DoxyCodeLine{00049\ }
-\DoxyCodeLine{00054\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{structBuilder_a9238ee51151896aa8dcd848f1f0b23f4}{setActive}}(\textcolor{keywordtype}{bool}\ val);}
-\DoxyCodeLine{00055\ }
-\DoxyCodeLine{00060\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{structBuilder_aefa6ef3c297647e6978951ccfb14833d}{isActive}}();}
-\DoxyCodeLine{00061\ }
-\DoxyCodeLine{00062\ \ \ \ \ \textcolor{keywordtype}{int}\ x,\ \mbox{\hyperlink{structBuilder_ad9bdf0b9b4f03550346e9c4e134fb478}{y}};\ \ \ \ \ \ \ \ \ \ }
-\DoxyCodeLine{00063\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{structBuilder_a50b8b83d52bf006d4b1890ef8ea6600a}{currCount}};\ \ \ \ \ }
-\DoxyCodeLine{00064\ \ \ \ \ \mbox{\hyperlink{structBuilder_a3a8f33c440a85fc0511fb524834022a4}{Direction}}\ \mbox{\hyperlink{structBuilder_a0b638c2091a3cade940726d710475a22}{currDir}};\ }
-\DoxyCodeLine{00065\ \ \ \ \ \mbox{\hyperlink{structBuilder_a3a8f33c440a85fc0511fb524834022a4}{Direction}}\ \mbox{\hyperlink{structBuilder_a91aaf4ea8161bf927724d0565c3cb240}{prevDir}};\ }
-\DoxyCodeLine{00066\ \ \ \ \ \textcolor{keywordtype}{char}\ \mbox{\hyperlink{structBuilder_a6dea396d4b5398a554130b6f59da40dc}{currBlock}};\ \ \ \ }
-\DoxyCodeLine{00067\ \ \ \ \ \textcolor{keywordtype}{char}\ \mbox{\hyperlink{structBuilder_a18c574396b54999ea12fe697ec1e1be6}{prevBlock}};\ \ \ \ }
-\DoxyCodeLine{00068\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{structBuilder_a781cb1e9d290a6d83b0f5e48b112e739}{forceChange}};\ \ }
-\DoxyCodeLine{00069\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{structBuilder_aa66fc8c4ca83fe37da0360123f86330e}{chanceChange}};\ }
-\DoxyCodeLine{00070\ }
-\DoxyCodeLine{00071\ \textcolor{keyword}{private}:}
-\DoxyCodeLine{00072\ \ \ \ \ \textcolor{keywordtype}{bool}\ active;}
-\DoxyCodeLine{00073\ \};}
-\DoxyCodeLine{00074\ }
-\DoxyCodeLine{00078\ \textcolor{keyword}{struct\ }BuilderSpawner\ \{}
-\DoxyCodeLine{00079\ \textcolor{keyword}{public}:}
-\DoxyCodeLine{00080\ \ \ \ \ BuilderSpawner();}
-\DoxyCodeLine{00081\ \ \ \ \ \string~BuilderSpawner();}
-\DoxyCodeLine{00082\ }
-\DoxyCodeLine{00086\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{structBuilderSpawner_a8f4493308b84572901a529c8fd4e270e}{moveBuilders}}();}
-\DoxyCodeLine{00087\ }
-\DoxyCodeLine{00091\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{structBuilderSpawner_a564c452a5c105d43fa238614496e2aad}{updateBuilders}}();}
-\DoxyCodeLine{00092\ }
-\DoxyCodeLine{00097\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{structBuilderSpawner_a82d1430250e6cb8db70091129d1b2d8f}{isActive}}();}
-\DoxyCodeLine{00098\ }
-\DoxyCodeLine{00102\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{structBuilderSpawner_a9addf9449b4e191367ef28e052b0c0bd}{clear}}();}
-\DoxyCodeLine{00103\ }
-\DoxyCodeLine{00104\ \ \ \ \ \textcolor{keywordtype}{int}\ x,\ y;}
-\DoxyCodeLine{00105\ \ \ \ \ std::vector<Builder>\ builders;}
-\DoxyCodeLine{00106\ \};}
+\DoxyCodeLine{00041\ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{structBuilder_a118255e92337b64c87c5a68d9b8fb3cf}{assignDirection}}();}
+\DoxyCodeLine{00042\ }
+\DoxyCodeLine{00050\ \ \ \ \ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{structBuilder_a1120fedf8f2dde051d66e93201297bf1}{updateActivity}}(\textcolor{keywordtype}{char}\ \doxymbox{\hyperlink{structBuilder_a6dea396d4b5398a554130b6f59da40dc}{currBlock}},\ \textcolor{keywordtype}{char}\ \doxymbox{\hyperlink{structBuilder_a18c574396b54999ea12fe697ec1e1be6}{prevBlock}});}
+\DoxyCodeLine{00051\ }
+\DoxyCodeLine{00056\ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{structBuilder_a9238ee51151896aa8dcd848f1f0b23f4}{setActive}}(\textcolor{keywordtype}{bool}\ val);}
+\DoxyCodeLine{00057\ }
+\DoxyCodeLine{00062\ \ \ \ \ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{structBuilder_aefa6ef3c297647e6978951ccfb14833d}{isActive}}();}
+\DoxyCodeLine{00063\ }
+\DoxyCodeLine{00064\ \ \ \ \ \textcolor{keywordtype}{int}\ x,\ \doxymbox{\hyperlink{structBuilder_ad9bdf0b9b4f03550346e9c4e134fb478}{y}};\ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00065\ \ \ \ \ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{structBuilder_a50b8b83d52bf006d4b1890ef8ea6600a}{currCount}};\ \ \ \ \ }
+\DoxyCodeLine{00066\ \ \ \ \ \doxymbox{\hyperlink{structBuilder_a3a8f33c440a85fc0511fb524834022a4}{Direction}}\ \doxymbox{\hyperlink{structBuilder_a0b638c2091a3cade940726d710475a22}{currDir}};\ }
+\DoxyCodeLine{00067\ \ \ \ \ \doxymbox{\hyperlink{structBuilder_a3a8f33c440a85fc0511fb524834022a4}{Direction}}\ \doxymbox{\hyperlink{structBuilder_a91aaf4ea8161bf927724d0565c3cb240}{prevDir}};\ }
+\DoxyCodeLine{00068\ \ \ \ \ \textcolor{keywordtype}{char}\ \doxymbox{\hyperlink{structBuilder_a6dea396d4b5398a554130b6f59da40dc}{currBlock}};\ \ \ \ }
+\DoxyCodeLine{00069\ \ \ \ \ \textcolor{keywordtype}{char}\ \doxymbox{\hyperlink{structBuilder_a18c574396b54999ea12fe697ec1e1be6}{prevBlock}};\ \ \ \ }
+\DoxyCodeLine{00070\ \ \ \ \ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{structBuilder_a781cb1e9d290a6d83b0f5e48b112e739}{forceChange}};\ \ }
+\DoxyCodeLine{00071\ \ \ \ \ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{structBuilder_aa66fc8c4ca83fe37da0360123f86330e}{chanceChange}};\ }
+\DoxyCodeLine{00072\ }
+\DoxyCodeLine{00073\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00074\ \ \ \ \ \textcolor{keywordtype}{bool}\ active;}
+\DoxyCodeLine{00075\ \};}
+\DoxyCodeLine{00076\ }
+\DoxyCodeLine{00080\ \textcolor{keyword}{struct\ }BuilderSpawner\ \{}
+\DoxyCodeLine{00081\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00082\ \ \ \ \ BuilderSpawner();}
+\DoxyCodeLine{00083\ \ \ \ \ \string~BuilderSpawner();}
+\DoxyCodeLine{00084\ }
+\DoxyCodeLine{00088\ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{structBuilderSpawner_a8f4493308b84572901a529c8fd4e270e}{moveBuilders}}();}
+\DoxyCodeLine{00089\ }
+\DoxyCodeLine{00093\ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{structBuilderSpawner_a564c452a5c105d43fa238614496e2aad}{updateBuilders}}();}
+\DoxyCodeLine{00094\ }
+\DoxyCodeLine{00099\ \ \ \ \ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{structBuilderSpawner_a82d1430250e6cb8db70091129d1b2d8f}{isActive}}();}
+\DoxyCodeLine{00100\ }
+\DoxyCodeLine{00104\ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{structBuilderSpawner_a9addf9449b4e191367ef28e052b0c0bd}{clear}}();}
+\DoxyCodeLine{00105\ }
+\DoxyCodeLine{00106\ \ \ \ \ \textcolor{keywordtype}{int}\ x,\ \doxymbox{\hyperlink{structBuilderSpawner_aec52dfc7ac96868f91a3084cf3ee1a33}{y}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00107\ \ \ \ \ std::vector<Builder>\ \doxymbox{\hyperlink{structBuilderSpawner_a6e0f55a014dc43a44dbaf0953d2f84e9}{builders}};\ }
+\DoxyCodeLine{00108\ \};}
 
 \end{DoxyCode}

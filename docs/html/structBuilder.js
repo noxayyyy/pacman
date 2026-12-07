@@ -1,12 +1,6 @@
 var structBuilder =
 [
-    [ "Direction", "structBuilder.html#a3a8f33c440a85fc0511fb524834022a4", [
-      [ "UP", "structBuilder.html#a3a8f33c440a85fc0511fb524834022a4a68ca7f04ffc28109cb3c7d6f7938e524", null ],
-      [ "DOWN", "structBuilder.html#a3a8f33c440a85fc0511fb524834022a4aaf475fec944d983f45bd0c0820644301", null ],
-      [ "LEFT", "structBuilder.html#a3a8f33c440a85fc0511fb524834022a4ab1c131a9d11c0466abcdefb38878bc26", null ],
-      [ "RIGHT", "structBuilder.html#a3a8f33c440a85fc0511fb524834022a4a14df7877fb0a6a7b278edbdf3decee3e", null ],
-      [ "NONE", "structBuilder.html#a3a8f33c440a85fc0511fb524834022a4aa889a31ef5d6a80526f65f41b6824a2f", null ]
-    ] ],
+    [ "Direction", "structBuilder.html#a3a8f33c440a85fc0511fb524834022a4", null ],
     [ "assignDirection", "structBuilder.html#a118255e92337b64c87c5a68d9b8fb3cf", null ],
     [ "isActive", "structBuilder.html#aefa6ef3c297647e6978951ccfb14833d", null ],
     [ "setActive", "structBuilder.html#a9238ee51151896aa8dcd848f1f0b23f4", null ],

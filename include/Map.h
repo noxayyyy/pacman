@@ -1,3 +1,8 @@
+/**
+ * @file Map.h
+ * @brief Defines the procedural map generator, tile loader, and collider optimizer.
+ */
+
 #pragma once
 
 #include "Build.h"
@@ -12,6 +17,9 @@
 #include <unordered_map>
 #include <vector>
 
+/**
+ * @brief Manages procedural maze generation, mirrored tile instantiation, and tile merging.
+ */
 struct Map {
 public:
 	/**
@@ -129,10 +137,18 @@ public:
 			}
 		}
 
+		/**
+		 * @brief Gets the grid width.
+		 * @return Width in columns.
+		 */
 		int width() {
 			return w;
 		}
 
+		/**
+		 * @brief Gets the grid height.
+		 * @return Height in rows.
+		 */
 		int height() {
 			return h;
 		}
@@ -157,7 +173,8 @@ public:
 	 */
 	void drawMap();
 	/**
-	 * @brief Creates entities (Tiles) based on the generated map layout.
+	 * @brief Creates entities (Tiles) by mirroring the generated half-map horizontally and running
+	 * the optimization pass.
 	 */
 	void loadMap();
 	/**
@@ -177,18 +194,19 @@ public:
 	 */
 	void addWalls(int x, int y);
 	/**
-	 * @brief Creates a single tile entity at a specific location.
+	 * @brief Creates a single tile entity at a specific screen position.
 	 * @param id The type ID of the tile.
-	 * @param x The grid x-coordinate.
-	 * @param y The grid y-coordinate.
+	 * @param x The screen x-coordinate in pixels.
+	 * @param y The screen y-coordinate in pixels.
 	 */
 	void addTile(int id, int x, int y);
 	/**
-	 * @brief Post-processing pass to add colliders to all wall tiles.
+	 * @brief Post-processing pass to open random horizontal passages along the center symmetry
+	 * column.
 	 */
 	void addCollPass();
 	/**
-	 * @brief Post-processing pass to fill in a row with tiles.
+	 * @brief Post-processing pass to carve a vertical passage through a blocked row.
 	 * @param y The row index to process.
 	 */
 	void addRowPass(int y);
@@ -197,10 +215,26 @@ public:
 	 */
 	void addSpawnBox();
 	/**
-	 * @brief Optimizes the map by merging adjacent wall colliders into larger ones.
+	 * @brief Optimizes the map by merging adjacent non-pellet tiles (such as walls) into larger
+	 * resized tile entities.
 	 */
 	void optimiseMap();
+	/**
+	 * @brief Counts contiguous mergeable tiles of the same type along a single axis.
+	 * @param x Starting grid x-coordinate.
+	 * @param y Starting grid y-coordinate.
+	 * @param antiGroup Group ID excluded from merging (e.g., PELLETS).
+	 * @param optimiseDirection False to scan horizontally, true to scan vertically.
+	 * @return Number of contiguous tiles that can be merged.
+	 */
 	int optimiseHelper(int x, int y, GroupID antiGroup, bool optimiseDirection = false);
+	/**
+	 * @brief Disables and removes redundant tiles after merging them into the anchor tile.
+	 * @param x Anchor tile grid x-coordinate.
+	 * @param y Anchor tile grid y-coordinate.
+	 * @param count Total number of merged tiles.
+	 * @param horizontal True if tiles were merged horizontally, false if vertically.
+	 */
 	void optimiseDeleter(int x, int y, int count, bool horizontal = true);
 
 	/**

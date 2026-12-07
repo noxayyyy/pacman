@@ -7,12 +7,11 @@ An empty scene implementation, useful for scaffolding or testing new features.
 
 
 
-{\ttfamily \#include $<$Test\+Scene.\+h$>$}
+{\ttfamily \+\#include $<$Test\+Scene.\+h$>$}
 
 
 
-Inheritance diagram for Test\+Scene\+:
-\nopagebreak
+Inheritance diagram for Test\+Scene:\+\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
@@ -21,8 +20,7 @@ Inheritance diagram for Test\+Scene\+:
 \end{figure}
 
 
-Collaboration diagram for Test\+Scene\+:
-\nopagebreak
+Collaboration diagram for Test\+Scene:\+\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
@@ -32,22 +30,22 @@ Collaboration diagram for Test\+Scene\+:
 \doxysubsubsection*{Public Member Functions}
 \begin{DoxyCompactItemize}
 \item 
-void \mbox{\hyperlink{structTestScene_a365110203eb94b8e2b9dc442b158620e}{init}} () override
+void \doxymbox{\hyperlink{structTestScene_a365110203eb94b8e2b9dc442b158620e}{init}} () override
 \begin{DoxyCompactList}\small\item\em (Empty) \end{DoxyCompactList}\item 
-void \mbox{\hyperlink{structTestScene_adacd7f3c91597c6b710fe80257ac0001}{update}} () override
+void \doxymbox{\hyperlink{structTestScene_adacd7f3c91597c6b710fe80257ac0001}{update}} () override
 \begin{DoxyCompactList}\small\item\em (Empty) \end{DoxyCompactList}\item 
-void \mbox{\hyperlink{structTestScene_a40b709902dc1e4c8025265dd27a1d575}{reload}} () override
+void \doxymbox{\hyperlink{structTestScene_a40b709902dc1e4c8025265dd27a1d575}{reload}} () override
 \begin{DoxyCompactList}\small\item\em (Empty) \end{DoxyCompactList}\item 
-void \mbox{\hyperlink{structTestScene_ab6a4bed158a735de2e6ff91e6f74cd79}{reload\+With\+State}} () override
+void \doxymbox{\hyperlink{structTestScene_ab6a4bed158a735de2e6ff91e6f74cd79}{reload\+With\+State}} () override
 \begin{DoxyCompactList}\small\item\em (Empty) \end{DoxyCompactList}\item 
-void \mbox{\hyperlink{structTestScene_ae7dfa27fc1c9da94520f4e6ac4e03b3b}{handle\+Events}} (SDL\+\_\+\+Event \&event) override
+void \doxymbox{\hyperlink{structTestScene_ae7dfa27fc1c9da94520f4e6ac4e03b3b}{handle\+Events}} (SDL\+\_\+\+Event \&event) override
 \begin{DoxyCompactList}\small\item\em (Empty) \end{DoxyCompactList}\item 
-void \mbox{\hyperlink{structTestScene_a69d38eaa79627dd860d3924e0d1061c2}{draw}} () override
+void \doxymbox{\hyperlink{structTestScene_a69d38eaa79627dd860d3924e0d1061c2}{draw}} () override
 \begin{DoxyCompactList}\small\item\em (Empty) \end{DoxyCompactList}\end{DoxyCompactItemize}
 \doxysubsection*{Public Member Functions inherited from \textbf{ Scene}}
 \begin{DoxyCompactItemize}
 \item 
-\textbf{ Scene} (std\+::string \textbf{ name}, int \textbf{ build\+Index}, bool is\+Panel, bool is\+Locking, int \textbf{ layer})
+\textbf{ Scene} (std::\+string \textbf{ name}, int \textbf{ build\+Index}, bool is\+Panel, bool is\+Locking, int \textbf{ layer})
 \item 
 void \textbf{ add\+Entity\+To\+Scene} (\textbf{ Entity} \&entity)
 \item 
@@ -69,7 +67,7 @@ const bool \& \textbf{ get\+Is\+Locking} () const
 \doxysubsection*{Public Attributes inherited from \textbf{ Scene}}
 \begin{DoxyCompactItemize}
 \item 
-std\+::string \textbf{ name}
+std::\+string \textbf{ name}
 \item 
 int \textbf{ build\+Index}
 \item 
@@ -80,12 +78,14 @@ int \textbf{ layer}
 \doxysubsection{Detailed Description}
 An empty scene implementation, useful for scaffolding or testing new features. 
 
+\label{doc-func-members}
+\Hypertarget{structTestScene_doc-func-members}
 \doxysubsection{Member Function Documentation}
 \Hypertarget{structTestScene_a69d38eaa79627dd860d3924e0d1061c2}\index{TestScene@{TestScene}!draw@{draw}}
 \index{draw@{draw}!TestScene@{TestScene}}
 \doxysubsubsection{\texorpdfstring{draw()}{draw()}}
 {\footnotesize\ttfamily \label{structTestScene_a69d38eaa79627dd860d3924e0d1061c2} 
-void Test\+Scene\+::draw (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [override]}, {\ttfamily [virtual]}}
+void Test\+Scene::\+draw (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [override]}, {\ttfamily [virtual]}}
 
 
 
@@ -99,7 +99,7 @@ Implements \textbf{ Scene}.
 \index{handleEvents@{handleEvents}!TestScene@{TestScene}}
 \doxysubsubsection{\texorpdfstring{handleEvents()}{handleEvents()}}
 {\footnotesize\ttfamily \label{structTestScene_ae7dfa27fc1c9da94520f4e6ac4e03b3b} 
-void Test\+Scene\+::handle\+Events (\begin{DoxyParamCaption}\item[{SDL\+\_\+\+Event \&}]{event}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [override]}, {\ttfamily [virtual]}}
+void Test\+Scene::\+handle\+Events (\begin{DoxyParamCaption}\item[{SDL\+\_\+\+Event \&}]{event}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [override]}, {\ttfamily [virtual]}}
 
 
 
@@ -113,7 +113,7 @@ Implements \textbf{ Scene}.
 \index{init@{init}!TestScene@{TestScene}}
 \doxysubsubsection{\texorpdfstring{init()}{init()}}
 {\footnotesize\ttfamily \label{structTestScene_a365110203eb94b8e2b9dc442b158620e} 
-void Test\+Scene\+::init (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [override]}, {\ttfamily [virtual]}}
+void Test\+Scene::\+init (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [override]}, {\ttfamily [virtual]}}
 
 
 
@@ -127,7 +127,7 @@ Implements \textbf{ Scene}.
 \index{reload@{reload}!TestScene@{TestScene}}
 \doxysubsubsection{\texorpdfstring{reload()}{reload()}}
 {\footnotesize\ttfamily \label{structTestScene_a40b709902dc1e4c8025265dd27a1d575} 
-void Test\+Scene\+::reload (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [override]}, {\ttfamily [virtual]}}
+void Test\+Scene::\+reload (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [override]}, {\ttfamily [virtual]}}
 
 
 
@@ -141,7 +141,7 @@ Implements \textbf{ Scene}.
 \index{reloadWithState@{reloadWithState}!TestScene@{TestScene}}
 \doxysubsubsection{\texorpdfstring{reloadWithState()}{reloadWithState()}}
 {\footnotesize\ttfamily \label{structTestScene_ab6a4bed158a735de2e6ff91e6f74cd79} 
-void Test\+Scene\+::reload\+With\+State (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [override]}, {\ttfamily [virtual]}}
+void Test\+Scene::\+reload\+With\+State (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [override]}, {\ttfamily [virtual]}}
 
 
 
@@ -155,7 +155,7 @@ Implements \textbf{ Scene}.
 \index{update@{update}!TestScene@{TestScene}}
 \doxysubsubsection{\texorpdfstring{update()}{update()}}
 {\footnotesize\ttfamily \label{structTestScene_adacd7f3c91597c6b710fe80257ac0001} 
-void Test\+Scene\+::update (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [override]}, {\ttfamily [virtual]}}
+void Test\+Scene::\+update (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [override]}, {\ttfamily [virtual]}}
 
 
 
@@ -167,6 +167,6 @@ Implements \textbf{ Scene}.
 
 
 
-The documentation for this struct was generated from the following file\+:\begin{DoxyCompactItemize}
+The documentation for this struct was generated from the following file:\+\begin{DoxyCompactItemize}
 \item 
-include/\mbox{\hyperlink{TestScene_8h}{Test\+Scene.\+h}}\end{DoxyCompactItemize}
+include/\+\doxymbox{\hyperlink{TestScene_8h}{Test\+Scene.\+h}}\end{DoxyCompactItemize}

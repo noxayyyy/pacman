@@ -35,24 +35,27 @@ public:
 	 */
 	void init() override;
 	/**
-	 * @brief Contains the main game logic that runs each frame, such as checking win conditions.
+	 * @brief Contains the main game logic that runs each frame, checking if all pellets are collected
+	 * and reloading into a newly generated map.
 	 */
 	void update() override;
 	/**
-	 * @brief Resets the level by reloading the map and resetting the player's position.
+	 * @brief Resets the level by reloading Pac-Man, removing existing map/pellet entities, and
+	 * regenerating the map.
 	 */
 	void reload() override;
 	/**
-	 * @brief Reloads only the UI state, for use when unpausing.
+	 * @brief Reloads only the UI state, for use when unpausing (unused no-op on this branch).
 	 */
 	void reloadWithState() override;
 	/**
-	 * @brief Handles player input events for controlling Pac-Man.
-	 * @param event The SDL_Event to process.
+	 * @brief Handles input for pausing (button 0) and reloading the scene (button 1) via
+	 * Game::getBtnState().
+	 * @param event The SDL_Event passed by the scene manager (unused on this branch).
 	 */
 	void handleEvents(SDL_Event& event) override;
 	/**
-	 * @brief Draws all visible game elements in the correct order.
+	 * @brief Refreshes entity group vectors and draws tiles, pellets, ghosts, and players in order.
 	 */
 	void draw() override;
 

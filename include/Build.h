@@ -29,21 +29,23 @@ public:
 	void updateChance();
 
 	/**
-	 * @brief Determines if the builder *must* change direction due to map boundaries or step
-	 * limits.
+	 * @brief Determines if the builder *must* change direction due to map boundaries, step
+	 * limits, or random chance.
 	 */
 	void updateForceChange();
 
 	/**
-	 * @brief Assigns a new, valid direction to the builder if a change is forced.
+	 * @brief Assigns a new, valid direction to the builder if a change is forced, avoiding
+	 * 180-degree reversals and out-of-bounds turns.
 	 */
 	void assignDirection();
 
 	/**
 	 * @brief Updates the builder's active status based on the tiles it encounters.
+	 * @details Deactivates the builder if either the current or previous tile is already a path.
 	 * @param currBlock The character representing the current tile type.
-	 * @param prevBlock The character representing the previous tile type.
-	 * @return True if the builder just moved from a non-path to a path tile.
+	 * @param prevBlock The character representing the previous (intermediate) tile type.
+	 * @return True if the current tile is non-path while the previous tile is a path.
 	 */
 	bool updateActivity(char currBlock, char prevBlock);
 
@@ -101,6 +103,6 @@ public:
 	 */
 	void clear();
 
-	int x, y;
-	std::vector<Builder> builders;
+	int x, y;                      ///< Base grid coordinates for the spawner.
+	std::vector<Builder> builders; ///< Collection of Builder agents managed by this spawner.
 };

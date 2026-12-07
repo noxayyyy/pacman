@@ -25,6 +25,7 @@
 var NAVTREE =
 [
   [ "Pacman", "index.html", [
+    [ "Pac-Man Clone (<span class=\"tt\">mini6410</span> branch)", "index.html", "index" ],
     [ "Classes", "annotated.html", [
       [ "Class List", "annotated.html", "annotated_dup" ],
       [ "Class Index", "classes.html", null ],
@@ -53,3 +54,4 @@ var NAVTREEINDEX =
 
 var SYNCONMSG = 'click to disable panel synchronization';
 var SYNCOFFMSG = 'click to enable panel synchronization';
+var LISTOFALLMEMBERS = 'List of all members';

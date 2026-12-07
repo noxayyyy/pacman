@@ -1,22 +1,21 @@
-\doxysection{include/\+User\+Constants.h File Reference}
+\doxysection{include/\+\+User\+Constants.h File Reference}
 \hypertarget{UserConstants_8h}{}\label{UserConstants_8h}\index{include/UserConstants.h@{include/UserConstants.h}}
 
 
 Defines game-\/specific constants, separate from the core engine constants.  
 
 
-{\ttfamily \#include "{}Constants.\+h"{}}\newline
-{\ttfamily \#include $<$SDL2/\+SDL\+\_\+rect.\+h$>$}\newline
-{\ttfamily \#include $<$string$>$}\newline
-Include dependency graph for User\+Constants.\+h\+:
-\nopagebreak
+{\ttfamily \+\#include "{}Constants.\+h"{}}\newline
+{\ttfamily \+\#include $<$SDL2/\+\+SDL\+\_\+rect.\+h$>$}\newline
+{\ttfamily \+\#include $<$string$>$}\newline
+Include dependency graph for User\+Constants.\+h:\+\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
 \includegraphics[width=330pt]{UserConstants_8h__incl}
 \end{center}
 \end{figure}
-This graph shows which files directly or indirectly include this file\+:
+This graph shows which files directly or indirectly include this file:\+
 \nopagebreak
 \begin{figure}[H]
 \begin{center}
@@ -27,24 +26,18 @@ This graph shows which files directly or indirectly include this file\+:
 \doxysubsubsection*{Variables}
 \begin{DoxyCompactItemize}
 \item 
-\Hypertarget{UserConstants_8h_a8c11aa42a8be3cd552e0496436261cbd}\label{UserConstants_8h_a8c11aa42a8be3cd552e0496436261cbd} 
-const std\+::string {\bfseries PACMAN\+\_\+\+TAG} = "{}pacman"{}
-\begin{DoxyCompactList}\small\item\em The entity ID tag for the player. \end{DoxyCompactList}\item 
-\Hypertarget{UserConstants_8h_a7b1a05d8f891c7d8f69480d1bf1e39eb}\label{UserConstants_8h_a7b1a05d8f891c7d8f69480d1bf1e39eb} 
-const SDL\+\_\+\+Point {\bfseries PACMAN\+\_\+\+SPAWN} \{ 19, 1 \}
-\begin{DoxyCompactList}\small\item\em The initial grid coordinates for Pac-\/\+Man. \end{DoxyCompactList}\item 
 \Hypertarget{UserConstants_8h_ac9e02f9dd65e88aa9cf2395d12637689}\label{UserConstants_8h_ac9e02f9dd65e88aa9cf2395d12637689} 
 const int {\bfseries MAX\+\_\+\+STEP} = 3
 \begin{DoxyCompactList}\small\item\em Max steps a map \doxylink{structBuilder}{Builder} can take in one direction. \end{DoxyCompactList}\item 
 \Hypertarget{UserConstants_8h_a682d2920a7a5f8cb0b47ca9f839ffe37}\label{UserConstants_8h_a682d2920a7a5f8cb0b47ca9f839ffe37} 
-const std\+::string {\bfseries PELLET\+\_\+\+TAG} = "{}pellet"{}
+const std::\+string {\bfseries PELLET\+\_\+\+TAG} = "{}pellet"{}
 \begin{DoxyCompactList}\small\item\em The collider tag for pellets. \end{DoxyCompactList}\item 
 \Hypertarget{UserConstants_8h_aab69733e34eee05b3faa010c34a90dd0}\label{UserConstants_8h_aab69733e34eee05b3faa010c34a90dd0} 
-const SDL\+\_\+\+Point {\bfseries MAP\+\_\+\+PADDING} \{ 32, 0 \}
+const SDL\+\_\+\+Point {\bfseries MAP\+\_\+\+PADDING} \{ 16, 0 \}
 \begin{DoxyCompactList}\small\item\em The pixel padding for rendering the map on screen. \end{DoxyCompactList}\item 
 \Hypertarget{UserConstants_8h_abdb1ca1b7cab04d5d7f436d893af040a}\label{UserConstants_8h_abdb1ca1b7cab04d5d7f436d893af040a} 
-const SDL\+\_\+\+Point {\bfseries MAP\+\_\+\+SIZE} \{ 20, 24 \}
-\begin{DoxyCompactList}\small\item\em The dimensions of the map grid. \end{DoxyCompactList}\item 
+const SDL\+\_\+\+Point {\bfseries MAP\+\_\+\+SIZE} \{ 14, 16 \}
+\begin{DoxyCompactList}\small\item\em Dimensions of the generated half-\/map grid (mirrored to 27x16 on load). \end{DoxyCompactList}\item 
 \Hypertarget{UserConstants_8h_a8b7cb09acec89dc654c73f6880e676fa}\label{UserConstants_8h_a8b7cb09acec89dc654c73f6880e676fa} 
 const char {\bfseries PATH} = \textquotesingle{}p\textquotesingle{}
 \begin{DoxyCompactList}\small\item\em Character representation for a path tile. \end{DoxyCompactList}\item 
@@ -63,6 +56,18 @@ const char {\bfseries GHOST\+\_\+\+SPAWN} = \textquotesingle{}s\textquotesingle{
 \Hypertarget{UserConstants_8h_a0907d0bc52e7ae7c216e65d85346602b}\label{UserConstants_8h_a0907d0bc52e7ae7c216e65d85346602b} 
 const int {\bfseries SPAWNER\+\_\+\+COUNT} = 2
 \begin{DoxyCompactList}\small\item\em Number of Builder\+Spawners to use for map generation. \end{DoxyCompactList}\item 
+\Hypertarget{UserConstants_8h_a32b6e8a0aa8da802f7bfd6de5ab5136e}\label{UserConstants_8h_a32b6e8a0aa8da802f7bfd6de5ab5136e} 
+const int {\bfseries MAP\+\_\+\+TILE\+\_\+\+SIZE} = 50
+\begin{DoxyCompactList}\small\item\em Base pixel width and height of a tile before scaling. \end{DoxyCompactList}\item 
+\Hypertarget{UserConstants_8h_a3a11f9b8b8fc8eb2a998ba85b0aafb44}\label{UserConstants_8h_a3a11f9b8b8fc8eb2a998ba85b0aafb44} 
+const float {\bfseries MAP\+\_\+\+TILE\+\_\+\+SCALE} = 0.\+32f
+\begin{DoxyCompactList}\small\item\em Scale factor applied to map tiles (50 \texorpdfstring{$\ast$}{*} 0.\+32 = 16 px). \end{DoxyCompactList}\item 
+\Hypertarget{UserConstants_8h_a8c11aa42a8be3cd552e0496436261cbd}\label{UserConstants_8h_a8c11aa42a8be3cd552e0496436261cbd} 
+const std::\+string {\bfseries PACMAN\+\_\+\+TAG} = "{}pacman"{}
+\begin{DoxyCompactList}\small\item\em The entity ID tag for the player. \end{DoxyCompactList}\item 
+\Hypertarget{UserConstants_8h_a7b1a05d8f891c7d8f69480d1bf1e39eb}\label{UserConstants_8h_a7b1a05d8f891c7d8f69480d1bf1e39eb} 
+const SDL\+\_\+\+Point {\bfseries PACMAN\+\_\+\+SPAWN} \{ MAP\+\_\+\+SIZE.\+x -\/ 1, 1 \}
+\begin{DoxyCompactList}\small\item\em The initial grid coordinates for Pac-\/\+Man. \end{DoxyCompactList}\item 
 \Hypertarget{UserConstants_8h_ad4c01431fdd27af7149817a929fc449a}\label{UserConstants_8h_ad4c01431fdd27af7149817a929fc449a} 
 const int {\bfseries VALUE\+\_\+\+PER\+\_\+\+PELLET} = 10
 \begin{DoxyCompactList}\small\item\em The score awarded for collecting one pellet. \end{DoxyCompactList}\end{DoxyCompactItemize}

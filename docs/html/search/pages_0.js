@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['pacman_0',['pacman',['../index.html',1,'']]]
+  ['and_20running_0',['🚀 Building and Running',['../index.html#autotoc_md5',1,'']]]
 ];

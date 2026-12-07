@@ -7,12 +7,11 @@ Manages a collection of \doxylink{structBuilder}{Builder} agents to generate a m
 
 
 
-{\ttfamily \#include $<$Build.\+h$>$}
+{\ttfamily \+\#include $<$Build.\+h$>$}
 
 
 
-Collaboration diagram for Builder\+Spawner\+:
-\nopagebreak
+Collaboration diagram for Builder\+Spawner:\+\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
@@ -28,7 +27,7 @@ void {\bfseries move\+Builders} ()
 \Hypertarget{structBuilderSpawner_a564c452a5c105d43fa238614496e2aad}\label{structBuilderSpawner_a564c452a5c105d43fa238614496e2aad} 
 void {\bfseries update\+Builders} ()
 \begin{DoxyCompactList}\small\item\em Updates the internal state of all builders (e.\+g., direction changes). \end{DoxyCompactList}\item 
-bool \mbox{\hyperlink{structBuilderSpawner_a82d1430250e6cb8db70091129d1b2d8f}{is\+Active}} ()
+bool \doxymbox{\hyperlink{structBuilderSpawner_a82d1430250e6cb8db70091129d1b2d8f}{is\+Active}} ()
 \begin{DoxyCompactList}\small\item\em Checks if any builder in the collection is still active. \end{DoxyCompactList}\item 
 \Hypertarget{structBuilderSpawner_a9addf9449b4e191367ef28e052b0c0bd}\label{structBuilderSpawner_a9addf9449b4e191367ef28e052b0c0bd} 
 void {\bfseries clear} ()
@@ -41,21 +40,23 @@ int {\bfseries x}
 \item 
 \Hypertarget{structBuilderSpawner_aec52dfc7ac96868f91a3084cf3ee1a33}\label{structBuilderSpawner_aec52dfc7ac96868f91a3084cf3ee1a33} 
 int {\bfseries y}
-\item 
+\begin{DoxyCompactList}\small\item\em Base grid coordinates for the spawner. \end{DoxyCompactList}\item 
 \Hypertarget{structBuilderSpawner_a6e0f55a014dc43a44dbaf0953d2f84e9}\label{structBuilderSpawner_a6e0f55a014dc43a44dbaf0953d2f84e9} 
-std\+::vector$<$ \mbox{\hyperlink{structBuilder}{Builder}} $>$ {\bfseries builders}
-\end{DoxyCompactItemize}
+std::\+vector$<$ \doxymbox{\hyperlink{structBuilder}{Builder}} $>$ {\bfseries builders}
+\begin{DoxyCompactList}\small\item\em Collection of \doxylink{structBuilder}{Builder} agents managed by this spawner. \end{DoxyCompactList}\end{DoxyCompactItemize}
 
 
 \doxysubsection{Detailed Description}
 Manages a collection of \doxylink{structBuilder}{Builder} agents to generate a map. 
 
+\label{doc-func-members}
+\Hypertarget{structBuilderSpawner_doc-func-members}
 \doxysubsection{Member Function Documentation}
 \Hypertarget{structBuilderSpawner_a82d1430250e6cb8db70091129d1b2d8f}\index{BuilderSpawner@{BuilderSpawner}!isActive@{isActive}}
 \index{isActive@{isActive}!BuilderSpawner@{BuilderSpawner}}
 \doxysubsubsection{\texorpdfstring{isActive()}{isActive()}}
 {\footnotesize\ttfamily \label{structBuilderSpawner_a82d1430250e6cb8db70091129d1b2d8f} 
-bool Builder\+Spawner\+::is\+Active (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+bool Builder\+Spawner::\+is\+Active (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
 
 
 
@@ -66,7 +67,7 @@ True if at least one builder is active.
 \end{DoxyReturn}
 
 
-The documentation for this struct was generated from the following files\+:\begin{DoxyCompactItemize}
+The documentation for this struct was generated from the following files:\+\begin{DoxyCompactItemize}
 \item 
-include/\mbox{\hyperlink{Build_8h}{Build.\+h}}\item 
-src/Build.\+cpp\end{DoxyCompactItemize}
+include/\+\doxymbox{\hyperlink{Build_8h}{Build.\+h}}\item 
+src/\+Build.\+cpp\end{DoxyCompactItemize}

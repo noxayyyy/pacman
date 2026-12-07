@@ -1,7 +1,79 @@
-\chapter{pacman}
-\hypertarget{index}{}\label{index}\index{pacman@{pacman}}
+\chapter{Pac-\/\+Man Clone ({\ttfamily mini6410} branch) }
+\hypertarget{index}{}\label{index}\index{Pac-\/Man Clone ($<$tt$>$mini6410$<$/tt$>$ branch)@{Pac-\/Man Clone ($<$tt$>$mini6410$<$/tt$>$ branch)}}
 \label{index_md_README}%
 \Hypertarget{index_md_README}%
 
 
-My CS100 Project 
+A 2D Pac-\/\+Man clone featuring procedural level generation, built from scratch in C++ using the custom {\bfseries{Nox Engine}}. This {\ttfamily mini6410} branch targets the Friendly\+ARM Mini6410 embedded Linux platform ({\ttfamily 480x272} LCD, Direct\+FB/\+framebuffer, software surface blitting, and {\ttfamily /\+dev/\+buttons} GPIO input).\hypertarget{index_autotoc_md1}{}\doxysection{\texorpdfstring{✨ Features}{✨ Features}}\label{index_autotoc_md1}
+
+\begin{DoxyItemize}
+\item {\bfseries{Procedural \doxylink{structMap}{Map} Generation:\+}} Autonomous {\ttfamily \doxylink{structBuilder}{Builder}} agents carve paths across a {\ttfamily 14x16} half-\/grid (mirrored horizontally to a symmetric {\ttfamily 27x16} maze), surround corridors with walls, ensure connectivity, and merge contiguous wall tiles to reduce entity and collider overhead.
+\item {\bfseries{Custom ECS Engine:\+}} Built on Nox Engine\textquotesingle{}s Entity-\/\+Component-\/\+System architecture ({\ttfamily \textbf{ Transform}}, {\ttfamily \textbf{ Collider}}, {\ttfamily \textbf{ Sprites}}, {\ttfamily \textbf{ Animator}}, {\ttfamily \textbf{ Controller}}, {\ttfamily \textbf{ Tile}}).
+\item {\bfseries{Pre-\/\+Rotated Software Animations:\+}} {\ttfamily \textbf{ Animator}} converts sprite sheets to {\ttfamily RGB565} {\ttfamily SDL\+\_\+\+Surface}s with magenta colorkeying and pre-\/computes 4 cardinal rotations ({\ttfamily 0°}, {\ttfamily 90°}, {\ttfamily 180°}, {\ttfamily 270°}) for fast software blitting.
+\item {\bfseries{Embedded Target Integration:\+}} Renders to a {\ttfamily 480x272} software window surface capped at {\ttfamily 10} \textbf{ FPS} ({\ttfamily \textbf{ FPS\+\_\+\+CAP} = 10}) and reads player/\+game controls from {\ttfamily /\+dev/\+buttons}.
+\item {\bfseries{Pellet Collection \& Level Progression:\+}} Collecting all pellets in a maze triggers procedural generation of a new level while preserving cumulative score. {\itshape (Note:\+ ghost AI, audio, and on-\/screen HUD text rendering are disabled/\+unimplemented on this branch.)}
+\end{DoxyItemize}\hypertarget{index_autotoc_md2}{}\doxysection{\texorpdfstring{📦 Project Structure}{📦 Project Structure}}\label{index_autotoc_md2}
+This project uses {\ttfamily Nox Engine} as a Git submodule (on the {\ttfamily mini6410} branch).
+\begin{DoxyItemize}
+\item {\ttfamily main.\+cpp}:\+ Application entry point and frame-\/capped game loop.
+\item {\ttfamily src/\+} \& {\ttfamily include/\+}:\+ Game-\/specific logic ({\ttfamily Game.\+cpp}, {\ttfamily \doxylink{structGameplayScene}{Gameplay\+Scene}}, {\ttfamily \doxylink{structMap}{Map}}, {\ttfamily Build}, {\ttfamily User\+Constants}, {\ttfamily \doxylink{structTestScene}{Test\+Scene}}).
+\item {\ttfamily engine/\+}:\+ The Nox Engine ECS submodule, built into {\ttfamily libnox\+\_\+engine.\+a}.
+\item {\ttfamily sprites/\+} \& {\ttfamily fonts/\+}:\+ \textbf{ Game} assets ({\ttfamily fonts/\+} is currently unused while {\ttfamily SDL\+\_\+ttf} is disabled).
+\item {\ttfamily run.\+sh}:\+ Direct\+FB launch script for Mini6410 hardware.
+\end{DoxyItemize}\hypertarget{index_autotoc_md3}{}\doxysection{\texorpdfstring{🎮 Controls ({\ttfamily /\+dev/\+buttons})}{🎮 Controls ({\ttfamily /\+dev/\+buttons})}}\label{index_autotoc_md3}
+Input is read non-\/blockingly as an 8-\/byte state array ({\ttfamily \textquotesingle{}1\textquotesingle{}} = pressed) from {\ttfamily /\+dev/\+buttons}:\+
+\begin{DoxyItemize}
+\item {\bfseries{\textbf{ Button} 0:\+}} Toggle pause
+\item {\bfseries{\textbf{ Button} 1:\+}} Reload scene /\+ regenerate map
+\item {\bfseries{\textbf{ Button} 2:\+}} Move Right
+\item {\bfseries{\textbf{ Button} 3:\+}} Move Down
+\item {\bfseries{\textbf{ Button} 4:\+}} Move Left
+\item {\bfseries{\textbf{ Button} 5:\+}} Move Up
+\end{DoxyItemize}\hypertarget{index_autotoc_md4}{}\doxysection{\texorpdfstring{🛠️ Prerequisites}{🛠️ Prerequisites}}\label{index_autotoc_md4}
+You will need {\ttfamily g++} (supporting {\ttfamily -\/std=c++0x}), {\ttfamily make}, and SDL2 + SDL2\+\_\+image ({\ttfamily SDL2\+\_\+ttf} and {\ttfamily SDL2\+\_\+mixer} are not linked on this branch).
+
+{\bfseries{Ubuntu/\+\+Debian:\+}} 
+\begin{DoxyCode}{0}
+\DoxyCodeLine{sudo\ apt-\/get\ install\ g++\ make\ libsdl2-\/dev\ libsdl2-\/image-\/dev}
+
+\end{DoxyCode}
+ {\bfseries{mac\+OS (Homebrew):\+}} 
+\begin{DoxyCode}{0}
+\DoxyCodeLine{brew\ install\ sdl2\ sdl2\_image}
+
+\end{DoxyCode}
+\hypertarget{index_autotoc_md5}{}\doxysection{\texorpdfstring{🚀 Building and Running}{🚀 Building and Running}}\label{index_autotoc_md5}
+{\bfseries{Important:\+}} Because the engine is a submodule, clone the repository recursively on the {\ttfamily mini6410} branch.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\#\ 1.\ Clone\ the\ repository\ with\ its\ submodules}
+\DoxyCodeLine{git\ clone\ -\/-\/recurse-\/submodules\ -\/b\ mini6410\ https://github.com/noxayyyy/pacman.git}
+\DoxyCodeLine{cd\ pacman}
+\DoxyCodeLine{}
+\DoxyCodeLine{\#\ (If\ you\ already\ cloned\ without\ submodules,\ run:\ git\ submodule\ update\ -\/-\/init\ -\/-\/recursive)}
+\DoxyCodeLine{}
+\DoxyCodeLine{\#\ 2.\ Build\ the\ game}
+\DoxyCodeLine{\#\ The\ Makefile\ automatically\ builds\ the\ Engine\ static\ library\ first.}
+\DoxyCodeLine{make}
+\DoxyCodeLine{}
+\DoxyCodeLine{\#\ 3.\ Run\ the\ game}
+\DoxyCodeLine{./bin}
+\DoxyCodeLine{}
+\DoxyCodeLine{\#\ Or\ on\ Mini6410\ DirectFB\ hardware:}
+\DoxyCodeLine{./run.sh}
+
+\end{DoxyCode}
+\hypertarget{index_autotoc_md6}{}\doxysubsection{\texorpdfstring{Make Commands}{Make Commands}}\label{index_autotoc_md6}
+
+\begin{DoxyItemize}
+\item {\ttfamily make}:\+ Compiles both {\ttfamily engine/\+libnox\+\_\+engine.\+a} and {\ttfamily ./\+bin}.
+\item {\ttfamily make clean}:\+ Removes compiled objects, dependency files, {\ttfamily ./\+bin}, and cleans the engine submodule.
+\end{DoxyItemize}\hypertarget{index_autotoc_md7}{}\doxysection{\texorpdfstring{📚 Documentation}{📚 Documentation}}\label{index_autotoc_md7}
+This project uses Doxygen for code documentation (with cross-\/links to the Engine documentation via {\ttfamily engine/\+engine.\+tag}).
+
+
+\begin{DoxyItemize}
+\item Generate locally with {\ttfamily doxygen Doxyfile} and open {\ttfamily docs/\+html/\+index.\+html}.
+\item {\bfseries{\href{https://noxayyyy.github.io/pacman}{\texttt{View the Live Game Documentation ({\ttfamily main} branch)}}}} 
+\end{DoxyItemize}
